@@ -284,7 +284,7 @@ dl.gloss dd{margin:4px 0 0;padding-bottom:16px;border-bottom:1px solid var(--lin
 .jh-fan img{transform:rotate(var(--r))}
 @media(max-width:1000px){.jh-fan{display:none}}
 .jh .big{font:var(--title-w) clamp(56px,8.4vw,150px)/.9 var(--title);letter-spacing:-.03em;margin:0;position:relative;z-index:1}
-@media(min-width:1001px){.jh .big,.jh>p{max-width:56%}}
+@media(min-width:1001px){section.jh .big,section.jh>p{max-width:56%}}
 .jh .big span{color:var(--accent)}
 .jh p{max-width:60ch;color:var(--muted);font-size:clamp(17px,1.5vw,20px);margin-top:22px}
 .jh .chips{margin-top:28px}
