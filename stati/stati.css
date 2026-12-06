@@ -80,6 +80,66 @@ p{margin:0}
 .top.hide{transform:translateY(-110%)}
 footer{padding:30px 0 60px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
 .foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+/* ================= v5: концепция «Воздух» — стекло, свет, лаванда ================= */
+[data-brand=vozduh],.bs-vozduh{color-scheme:light;--bg:#EEF1F8;--surface:#FFFFFF;--surface2:#E7EBF8;--ink:#1E2333;--muted:#666E87;--line:#DCE1EF;--accent:#6C7FF0;--accent-text:#4C5ED4;--accent-2:#A9B6FF;--on-accent:#FFFFFF;--band:#E7EBF8;--band-2:#F8F9FE;--band-ink:#1E2333;--band-muted:#666E87;--band-line:#D3DAEE;--title:'Onest',system-ui,sans-serif;--title-w:600;--title-tf:none;--title-ls:-.035em;--radius:24px;--glass:rgba(255,255,255,.56);--glass-2:rgba(255,255,255,.72);--glass-b:rgba(255,255,255,.88);--glass-sh:0 24px 60px -30px rgba(58,70,140,.42),0 2px 8px rgba(58,70,140,.06);--acc-grad:linear-gradient(135deg,#8C9CFA 0%,#6C7FF0 55%,#5A6CE6 100%)}
+[data-brand=vozduh] .lg-vozduh{display:flex}
+[data-brand=vozduh] .lgm-vozduh{display:block}
+.wm-v{font:600 21px/1 'Onest',sans-serif;letter-spacing:-.04em;display:flex;gap:.26em;align-items:baseline}
+.wm-v b{font-weight:400;background:linear-gradient(90deg,#6C7FF0,#9AA8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bc-hero .wm-v{font-size:32px}
+.lg-vozduh svg{filter:drop-shadow(0 4px 10px rgba(108,127,240,.35))}
+
+/* фон: мягкая «туманная» сетка градиентов */
+[data-brand=vozduh] body{background:radial-gradient(1100px 760px at 6% -6%,#DCE3FF 0,rgba(220,227,255,0) 62%),radial-gradient(900px 700px at 102% 8%,#F1E8FF 0,rgba(241,232,255,0) 58%),radial-gradient(1000px 900px at 50% 108%,#E2EEFF 0,rgba(226,238,255,0) 62%),#EEF1F8;background-attachment:fixed}
+[data-brand=vozduh] h1,[data-brand=vozduh] h2,[data-brand=vozduh] h3{letter-spacing:var(--title-ls)}
+[data-brand=vozduh] h2{font-size:clamp(30px,3.8vw,52px);line-height:1.04;font-weight:600}
+[data-brand=vozduh] .kicker{display:inline-flex;align-items:center;gap:8px;justify-self:start;width:fit-content;max-width:100%;padding:6px 12px;border-radius:99px;background:var(--glass-2);border:1px solid var(--glass-b);box-shadow:0 6px 18px -10px rgba(58,70,140,.35);font-size:13px;letter-spacing:.01em;color:var(--accent-text)}
+[data-brand=vozduh] .kicker::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--acc-grad);box-shadow:0 0 0 4px rgba(108,127,240,.18)}
+[data-brand=vozduh] .demobar{background:rgba(30,35,51,.88);color:#E9ECF8}
+
+/* стеклянная шапка — плавающая панель */
+[data-brand=vozduh] .top{top:10px;margin:10px max(1.2vw,8px) 0;border-radius:22px;background:rgba(255,255,255,.55);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--glass-b);box-shadow:var(--glass-sh)}
+[data-brand=vozduh] .top.over{background:rgba(255,255,255,.42);border-color:var(--glass-b);color:var(--ink);--ink:#1E2333;--muted:#666E87;--accent-text:#4C5ED4;--surface2:#E7EBF8;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6)}
+[data-brand=vozduh] .top.over .nav a{color:var(--ink)}
+[data-brand=vozduh] .nav a{border-radius:12px}
+[data-brand=vozduh] .nav a:hover,[data-brand=vozduh] .top.over .nav a:hover{background:rgba(108,127,240,.1);color:var(--accent-text)}
+[data-brand=vozduh] .top-in{min-height:62px}
+
+/* кнопки, переключатели */
+[data-brand=vozduh] .btn{border-radius:14px}
+[data-brand=vozduh] .btn-acc{background:var(--acc-grad);color:#fff;box-shadow:0 12px 26px -12px rgba(90,108,230,.85),inset 0 1px 0 rgba(255,255,255,.35)}
+[data-brand=vozduh] .btn-acc::before{background:rgba(255,255,255,.18)}
+[data-brand=vozduh] .btn:not(.btn-acc):not(.btn-ghost):not(.btn-glass){background:var(--glass-2);border:1px solid var(--glass-b);box-shadow:0 8px 20px -14px rgba(58,70,140,.5)}
+[data-brand=vozduh] .btn-ghost{border-color:rgba(30,35,51,.2)}
+[data-brand=vozduh] .btn-glass{background:var(--glass-2);color:var(--ink);border:1px solid var(--glass-b);box-shadow:0 8px 20px -14px rgba(58,70,140,.5)}
+[data-brand=vozduh] .btn-glass:hover{background:#fff;border-color:#fff}
+[data-brand=vozduh] .seg{background:rgba(255,255,255,.55);border:1px solid var(--glass-b);box-shadow:inset 0 1px 2px rgba(58,70,140,.06)}
+[data-brand=vozduh] .seg button[aria-pressed=true]{background:var(--acc-grad);color:#fff;box-shadow:0 6px 14px -8px rgba(90,108,230,.9)}
+[data-brand=vozduh] .chip{background:rgba(255,255,255,.5);border:1px solid var(--glass-b)}
+[data-brand=vozduh] .chip[aria-pressed=true]{background:var(--acc-grad);border-color:transparent;color:#fff}
+[data-brand=vozduh] input[type=range]{accent-color:var(--accent)}
+
+/* стеклянные карточки */
+[data-brand=vozduh] :is(.pc,.mcard,.qbox,.cab,.mform,.mapbox,.ex-fig,.faq details,.why>div,.qp-card,.qr,.callout,.ebox,.bc,.rv-card,.alb-card,.tz,.cab-card){background:var(--glass);border:1px solid var(--glass-b);box-shadow:var(--glass-sh);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+[data-brand=vozduh] .band.alt{background:transparent}
+[data-brand=vozduh] .band.dark{background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(214,222,255,.38));border-top:1px solid rgba(255,255,255,.7);border-bottom:1px solid rgba(255,255,255,.7)}
+[data-brand=vozduh] .faq details[open]{border-color:rgba(108,127,240,.45)}
+[data-brand=vozduh] .why>div svg{color:var(--accent)}
+[data-brand=vozduh] .marquee{background:var(--acc-grad);color:#fff;box-shadow:0 18px 40px -26px rgba(90,108,230,.9)}
+[data-brand=vozduh] .grain{opacity:.025}
+[data-brand=vozduh] .bignum{-webkit-text-stroke:1.5px rgba(108,127,240,.22)}
+[data-brand=vozduh] .jl a::before{background:var(--glass-2);box-shadow:var(--glass-sh)}
+[data-brand=vozduh] .qp-card{background:rgba(255,255,255,.62)}
+[data-brand=vozduh] .cb{background:rgba(255,255,255,.5);border-color:rgba(108,127,240,.3)}
+[data-brand=vozduh] .cb-in input,[data-brand=vozduh] .mform :is(input,select,textarea){background:rgba(255,255,255,.75);border-color:var(--line)}
+[data-brand=vozduh] .rng circle:not(.fg){stroke:rgba(108,127,240,.16)}
+[data-brand=vozduh] .rng circle.fg{stroke:url(#gVz)}
+[data-brand=vozduh] .mbar{background:rgba(255,255,255,.62);border-color:var(--glass-b);backdrop-filter:blur(20px) saturate(1.6)}
+[data-brand=vozduh] .mbar a.mb-main{background:var(--acc-grad)}
+[data-brand=vozduh] .prez{background:rgba(30,35,51,.82);backdrop-filter:blur(16px)}
+[data-brand=vozduh] .giant span:last-child{background:linear-gradient(180deg,#6C7FF0 0%,rgba(108,127,240,.08) 100%);-webkit-background-clip:text;background-clip:text}
+[data-brand=vozduh] .pl-c{background:#EEF1F8}
+
 /* ===== Журнал: страницы статей ===== */
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
