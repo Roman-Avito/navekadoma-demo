@@ -738,19 +738,7 @@ footer .seo{max-width:900px;color:var(--muted);font-size:13px;margin-top:14px}
 .pl.gone,html.pl-skip .pl{display:none}
 html:not(.pl-skip) body.pl-wait .hero .split .w>span{transition-delay:999s!important}
 
-/* 2. custom cursor */
-.cur,.cur-d{position:fixed;left:0;top:0;z-index:150;pointer-events:none;border-radius:50%;transform:translate3d(-100px,-100px,0)}
-.cur{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent);display:grid;place-items:center;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s,opacity .3s}
-.cur-d{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--accent)}
-.cur span{font:700 11px/1 'Onest',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--on-accent);opacity:0;transition:opacity .2s;white-space:nowrap}
-.cur.big{width:86px;height:86px;margin:-43px 0 0 -43px;background:var(--accent);border-color:var(--accent)}
-.cur.big span{opacity:1}
-.cur.lnk{width:58px;height:58px;margin:-29px 0 0 -29px;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
-.cur.hid,.cur-d.hid{opacity:0}
-html.has-cur,html.has-cur a,html.has-cur button,html.has-cur [data-cursor]{cursor:none}
-html.has-cur input,html.has-cur textarea,html.has-cur select,html.has-cur .cx,html.has-cur .cx *{cursor:auto}
-html.has-cur .cx a,html.has-cur .cx button{cursor:pointer}
-html.cx-lock .cur,html.cx-lock .cur-d{display:none}
+
 
 /* 3. film grain */
 .grain{position:fixed;inset:-50%;z-index:120;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
@@ -1134,6 +1122,44 @@ img.lz.ld{filter:none;transform:none}
 @media(min-width:1201px){.bc-hero{padding:26px 14px;min-height:150px}.bc-hero .lg svg{width:48px;height:48px}.bc-hero .wm-v{font-size:25px}.bc-hero .wm-s{font-size:25px}.bc-hero .wm-g{font-size:23px}.bc-hero .wm-k b{font-size:23px}.bc-hero .wm-k i{font-size:14px}}
 .bc-hero .wm-v,.bc-hero .wm-s{white-space:nowrap}
 
+/* ===== «Как мы строим»: сцена стройки ===== */
+.bs{position:relative;border-radius:calc(var(--radius) * 1.3);overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 30px 70px -40px rgba(20,30,60,.45)}
+.bs-stage{position:relative;aspect-ratio:1600/620;background:#EAF0F8}
+.bs-stage svg{display:block;width:100%;height:100%}
+.bs-cap{position:absolute;left:18px;top:18px;max-width:min(430px,46%);display:grid;gap:4px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.95);box-shadow:0 16px 40px -22px rgba(20,30,60,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#1E2333}
+.bs-meta{display:flex;gap:10px;align-items:center;font-size:12px;color:#666E87}
+.bs-meta b{font-weight:700;color:var(--accent-text,#4C5ED4)}
+.bs-meta i{font-style:normal;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(108,127,240,.12);color:#1E2333;font-variant-numeric:tabular-nums}
+.bs-cap strong{font:var(--title-w,700) 22px/1.15 var(--title);letter-spacing:-.02em}
+.bs-cap small{font-size:13.5px;line-height:1.45;color:#4F566B}
+.bs-ctl{position:absolute;right:16px;top:16px;display:flex;gap:8px}
+.bs-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-items:center;color:#1E2333;cursor:pointer;box-shadow:0 10px 24px -14px rgba(20,30,60,.5);transition:transform .2s,background .2s}
+.bs-btn:hover{transform:scale(1.06);background:#fff}
+.bs-btn svg{width:18px;height:18px}
+.bs-btn path{fill:currentColor}
+.bs-btn[aria-label="Сначала"] path{fill:none}
+.bs .i-play{display:none}.bs.paused .i-play{display:block}.bs.paused .i-pause{display:none}
+.bs-track{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;padding:12px;border-top:1px solid var(--line)}
+.bs-track button{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:7px;padding:9px 9px 13px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:600 12.5px/1.15 'Onest',sans-serif;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.bs-track button:hover{background:var(--surface2);color:var(--ink)}
+.bs-track i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:700;background:var(--surface2);color:var(--ink);transition:background .3s,color .3s}
+.bs-track b{position:absolute;left:9px;right:9px;bottom:6px;height:3px;border-radius:99px;background:var(--line);overflow:hidden}
+.bs-track b::after{content:'';position:absolute;inset:0;width:var(--p,0%);background:var(--accent);border-radius:inherit}
+.bs-track .on{color:var(--ink);background:var(--surface2)}
+.bs-track .on i,.bs-track .done i{background:var(--accent);color:var(--on-accent)}
+.bs-note{margin-top:12px}
+[data-brand=vozduh] .bs{background:var(--glass);border-color:var(--glass-b);box-shadow:var(--glass-sh);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5)}
+[data-brand=vozduh] .bs-track b::after,[data-brand=vozduh] .bs-track .on i,[data-brand=vozduh] .bs-track .done i{background:var(--acc-grad)}
+[data-brand=grafit] .bs-stage{background:#1D2125}
+@media(max-width:1100px){.bs-track{grid-template-columns:repeat(9,minmax(118px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.bs-track button{scroll-snap-align:start}}
+@media(max-width:700px){
+ .bs-stage{aspect-ratio:4/3}
+ .bs-cap{position:static;max-width:none;border-radius:0;border:0;border-top:1px solid var(--line);background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--ink);padding:14px 16px 4px}
+ .bs-cap small{color:var(--muted)}.bs-meta i{color:var(--ink)}
+ .bs-ctl{top:10px;right:10px}.bs-btn{width:40px;height:40px}
+ .bs-track{border-top:0}
+}
+
 </style>
 </head>
 <body>
@@ -1194,7 +1220,7 @@ img.lz.ld{filter:none;transform:none}
   <nav class="nav" id="nav" aria-label="Разделы">
    <a href="#projects">Проекты</a>
    <a href="#konstruktor">Конструктор</a>
-   <a href="#expert">Как строим</a>
+   <a href="#stroim">Как строим</a>
    <a href="stati/index.html">Журнал</a>
    <a href="#mortgage">Ипотека</a>
    <a class="nv-opt" href="#price">Цена</a>
@@ -1361,6 +1387,23 @@ img.lz.ld{filter:none;transform:none}
    <ol class="alb-list" data-stagger><li>Титульный лист и 3D-обложка</li><li>Общие данные и ТЭП</li><li>Планы этажей с осями и размерами</li><li>План кровли с уклонами и водостоком</li><li>Фасады с отметками уровней</li><li>Ведомость окон и дверей</li><li>Узлы: стена, кровля, фундамент</li><li>Инсоляция комнат по нормам</li><li>Цветовое решение фасадов</li><li>3D-виды и ориентировочная смета</li></ol>
    <div class="cta"><button type="button" class="btn btn-acc btn-lg magnet" data-open-cx data-step="1">Собрать и скачать проект</button></div>
   </div>
+ </div>
+</section>
+
+<section class="band bs-sec" id="stroim">
+ <div class="wrap">
+  <div class="sec-head reveal">
+   <p class="kicker">Как мы строим</p>
+   <h2>От колышков до ключей — за 75 секунд</h2>
+   <p>Так идёт стройка дома на ленточном фундаменте: техника, бригады и этапы по порядку. Нажмите на этап, чтобы перейти к нему, или просто смотрите.</p>
+  </div>
+  <div class="bs" id="bsBox">
+   <div class="bs-stage" id="bsStage"></div>
+   <div class="bs-cap" id="bsCap" aria-live="polite"><span class="bs-meta"><b id="bsNum">Этап 1 из 9</b><i id="bsDay">День 1</i></span><strong id="bsName">Разметка</strong><small id="bsDesc"></small></div>
+   <div class="bs-ctl"><button type="button" class="bs-btn" id="bsPlay" aria-label="Пауза"><svg viewBox="0 0 20 20"><path class="i-pause" d="M6 4h3v12H6zM11 4h3v12h-3z"/><path class="i-play" d="M6 4l10 6-10 6z"/></svg></button><button type="button" class="bs-btn" id="bsRe" aria-label="Сначала"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10a6 6 0 1 0 2-4.5"/><path d="M4 3v4h4"/></svg></button></div>
+   <div class="bs-track" id="bsTrack" role="tablist" aria-label="Этапы стройки"></div>
+  </div>
+  <p class="note bs-note">Иллюстрация: сроки условные и зависят от проекта, сезона и погоды. Реальный график — в договоре и в личном кабинете.</p>
  </div>
 </section>
 
@@ -4839,33 +4882,13 @@ const raf = fn => { let q = false; return (...a) => { if (q) return; q = true; r
   }
 }
 
-/* 2. custom cursor with labels */
-if (FINE && !reduceMotion) {
-  const c = document.createElement('div'), d = document.createElement('div');
-  c.className = 'cur hid'; d.className = 'cur-d hid'; c.innerHTML = '<span></span>';
-  document.body.append(c, d); document.documentElement.classList.add('has-cur');
-  let x = -100, y = -100, cx = x, cy = y;
-  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; d.style.transform = `translate3d(${x}px,${y}px,0)`; c.classList.remove('hid'); d.classList.remove('hid'); }, { passive: true });
-  document.addEventListener('pointerleave', () => { c.classList.add('hid'); d.classList.add('hid'); });
-  const loop = () => { cx += (x - cx) * .2; cy += (y - cy) * .2; c.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(loop); };
-  loop();
-  const LBL = [['#ba, .ba', 'Тянуть'], ['.pc-pic', 'Смотреть'], ['.jl a, .acard', 'Читать'], ['#mapSvg .pin, .mapbox', 'Объект'], ['.alb-fan', 'PDF'], ['#isoBox, .tz-pic', '3D']];
-  document.addEventListener('pointerover', e => {
-    const t = e.target;
-    if (!t.closest) return;
-    const lab = LBL.find(([s]) => t.closest(s));
-    const lnk = t.closest('a, button, [role=button], label, summary, .chip');
-    c.classList.toggle('big', !!lab); c.classList.toggle('lnk', !lab && !!lnk);
-    if (lab) c.firstChild.textContent = lab[1];
-    d.style.opacity = lab ? 0 : '';
-  }, { passive: true });
-}
+/* 2. custom cursor — removed in v5.1: обычный системный курсор */
 
 /* 3. film grain */
 if (!reduceMotion) { const g = document.createElement('div'); g.className = 'grain'; g.setAttribute('aria-hidden', 'true'); document.body.appendChild(g); }
 
 /* 4. side navigator + to-top ring, 14. nav scrollspy */
-const SNAV = [['hero', 'Главная'], ['projects', 'Проекты'], ['real', 'Реальность'], ['price', 'Цена'], ['builder', 'Конструктор'], ['album', 'Проект в PDF'], ['expert', 'Как строим'], ['journal', 'Журнал'], ['mortgage', 'Ипотека'], ['map', 'Объекты'], ['cabinet', 'Кабинет'], ['faq', 'Вопросы'], ['contact', 'Контакты']].filter(([id]) => document.getElementById(id));
+const SNAV = [['hero', 'Главная'], ['projects', 'Проекты'], ['real', 'Реальность'], ['price', 'Цена'], ['builder', 'Конструктор'], ['album', 'Проект в PDF'], ['stroim', 'Как строим'], ['expert', 'Важно знать'], ['journal', 'Журнал'], ['mortgage', 'Ипотека'], ['map', 'Объекты'], ['cabinet', 'Кабинет'], ['faq', 'Вопросы'], ['contact', 'Контакты']].filter(([id]) => document.getElementById(id));
 {
   const sn = document.createElement('nav'); sn.className = 'snav'; sn.setAttribute('aria-label', 'Навигация по разделам');
   sn.innerHTML = SNAV.map(([id, n]) => `<a href="#${id}" data-id="${id}"><span>${n}</span><i></i></a>`).join('');
@@ -5099,6 +5122,513 @@ onEst.push(e => {
 }
 
 /* статьи и другие страницы получают ту же концепцию — сохраняется в localStorage (core.store) */
+
+/* ================= «Как мы строим»: мини-сцена стройки (SVG, 2.5D) ================= */
+{
+  const host = $('#bsStage');
+  if (host) {
+    const OX = .45, OY = -.3, GY = 440, PT = 416, WT = 240, WH = 176;
+    const r1 = v => Math.round(v * 10) / 10;
+    const P = (x, y, d = 0) => [r1(x + d * OX), r1(y + d * OY)];
+    const pts = a => a.map(p => P(p[0], p[1], p[2] || 0).join(',')).join(' ');
+    const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const seg = (t, a, b) => cl((t - a) / (b - a));
+    const ease = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    const eo = p => 1 - Math.pow(1 - p, 3), ei = p => p * p * p;
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+    const lerpC = (a, b, p) => { const A = a.match(/\w\w/g).map(h => parseInt(h, 16)), B = b.match(/\w\w/g).map(h => parseInt(h, 16)); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], p)).toString(16).padStart(2, '0')).join(''); };
+
+    /* ---------- этапы ---------- */
+    const ST = [
+      [0, 4, 'Разметка участка', 'Геодезист выносит оси дома по проекту: колышки и шнуры. До этого — геология участка, чтобы выбрать фундамент.'],
+      [4, 16, 'Земляные работы', 'Экскаватор-погрузчик копает траншею под ленточный фундамент на проектную глубину, грунт уходит в отвал.'],
+      [16, 22, 'Опалубка и арматура', 'Песчаная подушка с трамбовкой, щиты опалубки на стойках и пространственный арматурный каркас.'],
+      [22, 33, 'Бетон', 'Миксер подаёт бетон, рабочий уплотняет его глубинным вибратором. Бетон набирает прочность, потом распалубка и гидроизоляция.'],
+      [33, 48, 'Стены', 'Манипулятор привозит кирпич на поддонах. Кладём стены ряд за рядом, над проёмами — перемычки, затем фронтоны.'],
+      [48, 54, 'Стропила', 'Мауэрлат по верху стен, стропильные ноги, ригели и коньковый брус — деревянная стропильная система.'],
+      [54, 60, 'Кровля', 'Мембрана, обрешётка, черепица рядами снизу вверх. Конёк, лобовая доска и водостоки.'],
+      [60, 64, 'Окна и двери', 'Окна ставим в проёмы с монтажным швом по ГОСТ 30971, затем входную дверь и крыльцо.'],
+      [64, 74, 'Ключи у хозяина', 'Цоколь в камне, дорожка, газон и деревья. Подписываем акт приёмки — и вы заезжаете.']
+    ];
+    const T_END = 76, DAYK = [0, 4, 16, 22, 33, 48, 54, 60, 64, 74], DAYV = [1, 3, 7, 12, 40, 85, 95, 110, 125, 210];
+    const dayOf = t => { for (let i = 1; i < DAYK.length; i++) if (t <= DAYK[i]) return Math.round(lerp(DAYV[i - 1], DAYV[i], seg(t, DAYK[i - 1], DAYK[i]))); return DAYV[DAYV.length - 1]; };
+
+    /* ---------- геометрия кровли ---------- */
+    const XL = 536, XR = 1064, YE = 250, DE = -16, YR = 120, DR = 120, DB = 256;
+    const A = P(XL, YE, DE), B = P(XR, YE, DE), C = P(XR, YR, DR), D = P(XL, YR, DR), EBL = P(XL, YE, DB), EBR = P(XR, YE, DB);
+    const onSlope = (fx, f) => [lerp(A[0], B[0], fx) + (D[0] - A[0]) * f, A[1] + (D[1] - A[1]) * f]; /* fx: 0..1 вдоль карниза, f: 0..1 к коньку */
+
+    /* ---------- фигурки ---------- */
+    const worker = (id, hat = '#F5C518', vest = '#F28C28', o = {}) => {
+      const sk = o.skin || '#E9B48E', pants = o.pants || '#2F3B4E', sc = o.s || 1;
+      const hatS = o.civil ? `<path d="M-7.5 -63 q7.5 -10 15 0 z" fill="${o.hair || '#4A3426'}"/>` : `<path d="M-8.5 -62 a8.5 8.5 0 0 1 17 0 z" fill="${hat}"/><rect x="-10.5" y="-63" width="21" height="2.6" rx="1.3" fill="${hat}"/><rect x="-1" y="-71" width="2" height="5" rx="1" fill="#ffffff66"/>`;
+      const vestS = o.civil ? `<rect x="-9" y="-52" width="18" height="27" rx="5" fill="${vest}"/>` : `<rect x="-9" y="-52" width="18" height="27" rx="5" fill="#3E5C7A"/><path d="M-9 -47 q0 -5 5 -5 h8 q5 0 5 5 v22 h-18 z" fill="${vest}"/><rect x="-9" y="-38" width="18" height="2.4" fill="#F4F0D8" opacity=".9"/><rect x="-9" y="-31" width="18" height="2.4" fill="#F4F0D8" opacity=".9"/>`;
+      return `<g id="${id}" opacity="0"><g transform="scale(${sc})"><ellipse cx="0" cy="1" rx="13" ry="3" fill="#00000022"/>
+<g class="lg1" transform="translate(-3.5,-27)"><g><rect x="-3.2" y="0" width="6.4" height="25" rx="3" fill="${pants}"/><rect x="-3.8" y="22" width="9" height="5" rx="2" fill="#2A2522"/></g></g>
+<g class="lg2" transform="translate(3.5,-27)"><g><rect x="-3.2" y="0" width="6.4" height="25" rx="3" fill="${pants}"/><rect x="-3.8" y="22" width="9" height="5" rx="2" fill="#2A2522"/></g></g>
+<g class="ar2" transform="translate(-6,-48)"><g><rect x="-2.6" y="0" width="5.2" height="20" rx="2.6" fill="${o.civil ? vest : '#3E5C7A'}"/><circle cx="0" cy="21" r="2.8" fill="${sk}"/></g></g>
+${vestS}
+<circle cx="0" cy="-58" r="7" fill="${sk}"/>${hatS}
+<g class="ar1" transform="translate(6,-48)"><g><rect x="-2.6" y="0" width="5.2" height="20" rx="2.6" fill="${o.civil ? vest : '#3E5C7A'}"/><circle cx="0" cy="21" r="2.8" fill="${sk}"/>${o.tool || ''}</g></g>
+</g></g>`;
+    };
+    const wheel = (id, r) => `<g id="${id}"><circle r="${r}" fill="#25272B"/><circle r="${r * .78}" fill="#33363B"/><circle r="${r * .55}" fill="#C9CDD2"/><g stroke="#8D949C" stroke-width="2">${[0, 60, 120].map(a => `<line x1="${r1(Math.cos(a * Math.PI / 180) * r * .5)}" y1="${r1(Math.sin(a * Math.PI / 180) * r * .5)}" x2="${r1(-Math.cos(a * Math.PI / 180) * r * .5)}" y2="${r1(-Math.sin(a * Math.PI / 180) * r * .5)}"/>`).join('')}</g><circle r="${r * .16}" fill="#6B7178"/></g>`;
+    const cloud = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})" fill="#fff"><ellipse cx="0" cy="0" rx="46" ry="16"/><circle cx="-18" cy="-8" r="17"/><circle cx="8" cy="-14" r="21"/><circle cx="30" cy="-4" r="14"/></g>`;
+    const box = (x0, x1, y0, y1, d0, d1, cf, cs, ct) => `<polygon points="${pts([[x0, y0, d0], [x1, y0, d0], [x1, y1, d0], [x0, y1, d0]])}" fill="${cf}"/><polygon points="${pts([[x1, y0, d0], [x1, y0, d1], [x1, y1, d1], [x1, y1, d0]])}" fill="${cs}"/><polygon points="${pts([[x0, y0, d0], [x1, y0, d0], [x1, y0, d1], [x0, y0, d1]])}" fill="${ct}"/>`;
+    const bush = (x, d, s, c1 = '#5E9447', c2 = '#77AE58') => { const [bx, by] = P(x, GY, d); return `<g class="bsh" data-x="${bx}" data-y="${by}" transform="translate(${bx},${by}) scale(0)"><ellipse cx="0" cy="1" rx="${16 * s}" ry="${4 * s}" fill="#0002"/><circle cx="${-8 * s}" cy="${-9 * s}" r="${10 * s}" fill="${c1}"/><circle cx="${7 * s}" cy="${-10 * s}" r="${11 * s}" fill="${c1}"/><circle cx="${-1 * s}" cy="${-17 * s}" r="${10 * s}" fill="${c2}"/><circle cx="${4 * s}" cy="${-19 * s}" r="${3 * s}" fill="#F2A7B8"/><circle cx="${-6 * s}" cy="${-12 * s}" r="${2.4 * s}" fill="#FFE08A"/></g>`; };
+
+    /* ---------- окна ---------- */
+    const OPN = [[600, 690], [742, 862], [910, 1000]], OT = 286, OB = 376;
+    const winF = (x0, x1, i) => { const w = x1 - x0, n = w > 100 ? 3 : 2; let m = ''; for (let k = 1; k < n; k++) m += `<rect x="${r1(x0 + w * k / n - 2)}" y="${OT}" width="4" height="${OB - OT}" fill="#F2F2EF"/>`; return `<g id="bsWin${i}" opacity="0"><rect x="${x0}" y="${OT}" width="${w}" height="${OB - OT}" fill="url(#bsGlass)"/><rect class="glow" x="${x0}" y="${OT}" width="${w}" height="${OB - OT}" fill="#FFD27A" opacity="0"/><path d="M${x0 + 8} ${OB - 6} L${x0 + w * .45} ${OT + 6}" stroke="#fff" stroke-opacity=".45" stroke-width="7"/><rect x="${x0}" y="${OT}" width="${w}" height="${OB - OT}" fill="none" stroke="#F2F2EF" stroke-width="6"/>${m}<rect x="${x0 - 6}" y="${OB + 2}" width="${w + 12}" height="5" rx="1" fill="#9AA0A8"/></g>`; };
+    const sideQuad = (d0, d1, y0, y1) => pts([[1040, y1, d0], [1040, y1, d1], [1040, y0, d1], [1040, y0, d0]]);
+
+    /* ---------- SVG ---------- */
+    let S = `<svg viewBox="0 0 1600 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Анимация: этапы строительства дома от разметки и фундамента до кровли, окон и сдачи ключей">
+<defs>
+<linearGradient id="bsSky" x1="0" y1="0" x2="0" y2="1"><stop id="bsSkyA" offset="0" stop-color="#BCD3F1"/><stop id="bsSkyB" offset="1" stop-color="#F1F4FB"/></linearGradient>
+<linearGradient id="bsGrass" x1="0" y1="1" x2="0" y2="0"><stop id="bsGrA" offset="0" stop-color="#9DC47A"/><stop id="bsGrB" offset="1" stop-color="#C2DCA0"/></linearGradient>
+<linearGradient id="bsSoilR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E4130"/><stop offset="1" stop-color="#8C6644"/></linearGradient>
+<linearGradient id="bsTr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B291E"/><stop offset="1" stop-color="#5A3F2D"/></linearGradient>
+<linearGradient id="bsCon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFC3C8"/><stop offset="1" stop-color="#9DA2A8"/></linearGradient>
+<linearGradient id="bsGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9C6E6"/><stop offset=".55" stop-color="#7F9FC6"/><stop offset="1" stop-color="#5F7FA8"/></linearGradient>
+<linearGradient id="bsDrum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF1F4"/><stop offset=".5" stop-color="#D2D7DD"/><stop offset="1" stop-color="#A5ACB4"/></linearGradient>
+<linearGradient id="bsYel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C443"/><stop offset="1" stop-color="#E2A21C"/></linearGradient>
+<pattern id="bsBrick" width="52" height="22" patternUnits="userSpaceOnUse" y="20"><rect width="52" height="22" fill="#E6D8C4"/><rect x="0.5" y="0.5" width="25" height="10" fill="#B65A3C"/><rect x="26.5" y="0.5" width="25" height="10" fill="#A9503A"/><rect x="13.5" y="11.5" width="25" height="10" fill="#BF6444"/><rect x="39.5" y="11.5" width="25" height="10" fill="#B3573B"/><rect x="-12.5" y="11.5" width="25" height="10" fill="#B3573B"/></pattern>
+<pattern id="bsBrickR" href="#bsBrick" patternTransform="translate(1040 416) skewY(-33.69) scale(.45 1)" x="0" y="0"/>
+<pattern id="bsBlock" width="84" height="42" patternUnits="userSpaceOnUse" y="38"><rect width="84" height="42" fill="#CFCBC3"/><rect x="1" y="1" width="40" height="19.5" fill="#ECEAE4"/><rect x="43" y="1" width="40" height="19.5" fill="#E7E4DD"/><rect x="22" y="22" width="40" height="19.5" fill="#EFEDE8"/><rect x="64" y="22" width="40" height="19.5" fill="#E9E6E0"/><rect x="-20" y="22" width="40" height="19.5" fill="#E9E6E0"/></pattern>
+<pattern id="bsBlockL" href="#bsBlock" patternTransform="translate(560 416) skewY(-33.69) scale(.45 1)" x="0" y="0"/>
+<pattern id="bsTile" width="24" height="12.2" patternUnits="userSpaceOnUse" patternTransform="translate(${A[0]} ${A[1]}) skewX(-19.71)"><rect width="24" height="12.2" fill="#A14A2E"/><path d="M0.6 0 H11.4 V7.6 Q11.4 11.2 7.8 11.2 H4.2 Q0.6 11.2 0.6 7.6 Z" fill="#C4663F"/><path d="M12.6 0 H23.4 V7.6 Q23.4 11.2 19.8 11.2 H16.2 Q12.6 11.2 12.6 7.6 Z" fill="#BB5E3A"/><rect x="2" y="0" width="1.6" height="9" fill="#ffffff22"/><rect x="14" y="0" width="1.6" height="9" fill="#ffffff22"/></pattern>
+<pattern id="bsWood" width="60" height="14" patternUnits="userSpaceOnUse" y="4"><rect width="60" height="14" fill="#C99A5E"/><rect y="12.6" width="60" height="1.4" fill="#8C6236"/><path d="M6 5 q10 -3 20 0 M34 8 q8 -2 16 0" stroke="#A97B45" stroke-width="1" fill="none"/></pattern>
+<pattern id="bsStone" width="48" height="24" patternUnits="userSpaceOnUse" y="416"><rect width="48" height="24" fill="#7E7A73"/><rect x="1" y="1" width="20" height="10.5" rx="2" fill="#B5AEA2"/><rect x="22.5" y="1" width="24" height="10.5" rx="2" fill="#A39C90"/><rect x="1" y="12.8" width="29" height="10.2" rx="2" fill="#A8A195"/><rect x="31.5" y="12.8" width="15.5" height="10.2" rx="2" fill="#BDB6AA"/></pattern>
+<filter id="bsBl" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+<clipPath id="bsDrumC"><path d="M-150 -95 C-150 -134 -122 -142 -62 -143 L18 -141 C54 -139 62 -120 62 -97 C62 -74 54 -57 18 -55 L-62 -53 C-122 -55 -150 -60 -150 -95 Z"/></clipPath>
+<clipPath id="bsDig"><rect id="bsDigR" x="536" y="400" width="0" height="140"/></clipPath>
+<clipPath id="bsRebC"><rect id="bsRebR" x="540" y="400" width="0" height="140"/></clipPath>
+<clipPath id="bsFwC"><rect id="bsFwR" x="530" y="380" width="0" height="160"/></clipPath>
+</defs>
+<rect width="1600" height="620" fill="url(#bsSky)"/>
+<circle id="bsSun" cx="300" cy="120" r="34" fill="#FFE7A3"/><circle id="bsSunH" cx="300" cy="120" r="64" fill="#FFF3C8" opacity=".45"/>
+<g id="bsClouds" opacity=".9">${cloud(180, 92, 1)}${cloud(620, 60, .7)}${cloud(1080, 110, .9)}${cloud(1420, 70, .65)}${cloud(1880, 96, .8)}</g>
+<path d="M0 372 Q140 318 300 350 T620 336 T940 352 T1260 330 T1600 350 V420 H0 Z" fill="#D3E0EE" opacity=".9"/>
+<path d="M0 392 Q180 350 380 372 T760 362 T1120 376 T1600 360 V430 H0 Z" fill="#C2D6C8" opacity=".85"/>
+<g fill="#AFC3D3" opacity=".7"><rect x="1300" y="338" width="26" height="18"/><path d="M1296 340 l17 -12 l17 12z"/><rect x="1350" y="344" width="20" height="14"/><path d="M1347 346 l13 -10 l13 10z"/><rect x="200" y="350" width="22" height="16"/><path d="M197 352 l14 -10 l14 10z"/></g>
+<g id="bsBirds" fill="none" stroke="#5B6684" stroke-width="2" stroke-linecap="round"><path d="M0 0 q6 -6 12 0 q6 -6 12 0"/><path d="M30 14 q5 -5 10 0 q5 -5 10 0"/></g>
+<ellipse cx="770" cy="598" rx="740" ry="20" fill="#3B4A78" opacity=".22" filter="url(#bsBl)"/>
+<polygon points="${pts([[1430, GY, 0], [1430, GY, 300], [1430, 575, 300], [1430, 575, 0]])}" fill="url(#bsSoilR)"/>
+<polygon id="bsTop" points="${pts([[40, GY, 0], [1430, GY, 0], [1430, GY, 300], [40, GY, 300]])}" fill="url(#bsGrass)"/>
+<g stroke="#86B266" stroke-width="1.4" stroke-linecap="round" opacity=".8">${Array.from({ length: 150 }, () => { const x = 60 + rnd() * 1360, d = 6 + rnd() * 288, [a, b] = P(x, GY, d); return `<path d="M${a} ${b} l-2 -5 M${a} ${b} l2 -6"/>`; }).join('')}</g>
+<g>
+ <rect x="40" y="${GY}" width="1390" height="7" fill="#79A55A"/>
+ <rect x="40" y="447" width="1390" height="36" fill="#6C4B35"/>
+ <rect x="40" y="483" width="1390" height="58" fill="#98694A"/>
+ <rect x="40" y="541" width="1390" height="34" fill="#B38A5E"/>
+ <g fill="#00000018">${Array.from({ length: 70 }, () => `<ellipse cx="${r1(50 + rnd() * 1370)}" cy="${r1(488 + rnd() * 82)}" rx="${r1(2 + rnd() * 5)}" ry="${r1(1.5 + rnd() * 3)}"/>`).join('')}</g>
+ <g fill="#ffffff1f">${Array.from({ length: 40 }, () => `<ellipse cx="${r1(50 + rnd() * 1370)}" cy="${r1(545 + rnd() * 26)}" rx="${r1(1.5 + rnd() * 3)}" ry="${r1(1 + rnd() * 2)}"/>`).join('')}</g>
+ <g stroke="#4C3426" stroke-width="1.2" fill="none" opacity=".7">${Array.from({ length: 22 }, () => { const x = 60 + rnd() * 1350; return `<path d="M${r1(x)} 448 q${r1(-6 + rnd() * 12)} 10 ${r1(-4 + rnd() * 8)} ${r1(14 + rnd() * 16)}"/>`; }).join('')}</g>
+ <rect x="40" y="573" width="1390" height="2" fill="#00000022"/>
+</g>
+<g clip-path="url(#bsDig)"><rect x="536" y="${GY}" width="528" height="88" fill="url(#bsTr)"/><path d="M536 452 H1064 M536 470 H1064 M536 494 H1064" stroke="#ffffff10" stroke-width="2"/></g>
+<g id="bsFnd">
+ <rect id="bsSand" x="536" y="516" width="528" height="12" fill="#E2C68E" opacity="0"/>
+ <g clip-path="url(#bsFwC)"><g id="bsFw" opacity="0"><rect x="548" y="406" width="504" height="110" fill="url(#bsWood)"/>
+  <g fill="#9C6E3C">${[548, 640, 740, 840, 940, 1046].map(x => `<rect x="${x - 3}" y="396" width="7" height="44"/>`).join('')}</g>
+  <g stroke="#9C6E3C" stroke-width="5" stroke-linecap="round">${[594, 790, 1000].map(x => `<line x1="${x - 22}" y1="438" x2="${x}" y2="404"/>`).join('')}</g>
+  <rect x="542" y="406" width="6" height="122" fill="#A87842"/><rect x="1052" y="406" width="6" height="122" fill="#A87842"/></g></g>
+ <g clip-path="url(#bsRebC)"><g id="bsReb" opacity="0" stroke="#6E4A38" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M556 506 H1044 M556 494 H1044 M556 430 H1044 M556 420 H1044"/>${Array.from({ length: 21 }, (_, i) => `<path d="M${560 + i * 24} 418 V508"/>`).join('')}</g></g>
+ <rect id="bsConc" x="548" y="516" width="504" height="0" fill="url(#bsCon)"/>
+ <rect id="bsConT" x="548" y="516" width="504" height="2" fill="#D9DCE0" opacity="0"/>
+ <g id="bsBack" opacity="0"><rect x="536" y="${GY}" width="12" height="76" fill="#6C4B35"/><rect x="1052" y="${GY}" width="12" height="76" fill="#6C4B35"/><rect x="536" y="${GY}" width="12" height="7" fill="#79A55A"/><rect x="1052" y="${GY}" width="12" height="7" fill="#79A55A"/></g>
+ <rect id="bsWp" x="546" y="412" width="508" height="5" fill="#2C2B2A" opacity="0"/>
+ <rect id="bsStoneF" x="548" y="417" width="504" height="23" fill="url(#bsStone)" opacity="0"/>
+</g>
+<g id="bsOldTree">${(() => { const [x, y] = P(150, GY, 270); return `<ellipse cx="${x}" cy="${y + 2}" rx="34" ry="7" fill="#0002"/><rect x="${x - 5}" y="${y - 70}" width="10" height="70" rx="4" fill="#7A5A40"/><circle cx="${x - 16}" cy="${y - 82}" r="30" fill="#6E9F55"/><circle cx="${x + 18}" cy="${y - 88}" r="32" fill="#7DAE61"/><circle cx="${x}" cy="${y - 116}" r="28" fill="#8BBB6C"/>`; })()}</g>
+<g id="bsTree" transform="scale(0)">${(() => { const [x, y] = P(330, GY, 250); return `<g transform="translate(${x},${y})"><ellipse cx="0" cy="2" rx="26" ry="6" fill="#0002"/><rect x="-4" y="-58" width="8" height="58" rx="3" fill="#7A5A40"/><circle cx="-12" cy="-66" r="22" fill="#6FA455"/><circle cx="13" cy="-72" r="24" fill="#80B565"/><circle cx="0" cy="-92" r="21" fill="#95C477"/><circle cx="8" cy="-78" r="3" fill="#E85C4A"/><circle cx="-9" cy="-86" r="3" fill="#E85C4A"/></g>`; })()}</g>
+<g id="bsCabin">${box(1210, 1350, 360, GY, 232, 288, '#E9EEF5', '#C8D0DC', '#B7C1CF')}${(() => { const [x, y] = P(1222, 382, 232); const [lx, ly] = P(1262, 372, 232); return `<rect x="${x}" y="${y}" width="30" height="58" fill="#8FA2BA"/><rect x="${lx + 18}" y="${ly + 6}" width="44" height="24" fill="#A9C6E6" stroke="#fff" stroke-width="3"/><text x="${lx + 40}" y="${ly + 50}" text-anchor="middle" font-family="Onest,sans-serif" font-size="11" font-weight="700" fill="var(--accent-text)">на века дома</text>`; })()}${box(1364, 1396, 382, GY, 250, 276, '#5B8DD6', '#4776BD', '#3E68A8')}</g>
+<polygon id="bsPath" points="" fill="#C9C2B6" opacity="0"/>
+<g id="bsPathL" stroke="#A79F92" stroke-width="1.2" opacity="0"></g>
+<polygon id="bsRing" points="" fill="#3B291E" opacity="0"/>
+<g id="bsStakes"></g>
+<polygon id="bsMound" points="" fill="#8A6142" stroke="#6E4B33" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon id="bsSlab" points="${pts([[548, PT, 0], [1052, PT, 0], [1052, PT, 252], [548, PT, 252]])}" fill="#B8BBBF" opacity="0"/>
+<polygon id="bsPlR" points="${pts([[1052, PT, 0], [1052, PT, 252], [1052, GY, 252], [1052, GY, 0]])}" fill="#9FA4AA" opacity="0"/>
+<rect id="bsWB" x="${P(560, 0, 240)[0]}" y="0" width="480" height="0" fill="url(#bsBlock)" transform="translate(0,${-72})"/>
+<polygon id="bsWL" points="" fill="url(#bsBlockL)"/>
+<polygon id="bsWLs" points="" fill="#00000014"/>
+<polygon id="bsGL" points="" fill="url(#bsBlockL)"/>
+<g id="bsMas">${worker('bsM1', '#F5C518', '#F28C28', { tool: '<path d="M0 22 l-9 6 l3 2 z" fill="#9AA3AD"/>' })}${worker('bsM2', '#FFFFFF', '#C8E43A', { tool: '<rect x="-5" y="19" width="12" height="6" fill="#B65A3C"/>' })}</g>
+<g id="bsRB" opacity="0" stroke="#B88A50" stroke-width="5" stroke-linecap="round"></g>
+<rect id="bsWF" x="560" y="${PT}" width="480" height="0" fill="url(#bsBrick)"/>
+<rect id="bsWFp" x="560" y="${PT}" width="0" height="0" fill="url(#bsBrick)"/>
+<g id="bsOpF"></g>
+<polygon id="bsWR" points="" fill="url(#bsBrickR)"/>
+<polygon id="bsWRs" points="" fill="#00000026"/>
+<g id="bsOpR"></g>
+<polygon id="bsTopF" points="" fill="#D8CBB6"/>
+<polygon id="bsTopR" points="" fill="#CDBFA9"/>
+<polygon id="bsGR" points="" fill="url(#bsBrickR)"/>
+<polygon id="bsGRs" points="" fill="#00000026"/>
+<g id="bsMau" opacity="0" stroke="#A9784A" stroke-width="7" stroke-linecap="square"><line x1="${P(560, WT - 3, 8)[0]}" y1="${P(560, WT - 3, 8)[1]}" x2="${P(1040, WT - 3, 8)[0]}" y2="${P(1040, WT - 3, 8)[1]}"/><line x1="${P(1033, WT - 3, 8)[0]}" y1="${P(1033, WT - 3, 8)[1]}" x2="${P(1033, WT - 3, 232)[0]}" y2="${P(1033, WT - 3, 232)[1]}"/></g>
+<polygon id="bsBS" points="${[C, EBR, [r1(B[0] + (C[0] - B[0]) * .48), r1(B[1] + (C[1] - B[1]) * .48)]].map(p => p.join(',')).join(' ')}" fill="#8F4129" opacity="0"/>
+<g id="bsRF" stroke="#C99B5C" stroke-width="6" stroke-linecap="round"></g>
+<line id="bsRidge" x1="${D[0]}" y1="${D[1]}" x2="${D[0]}" y2="${D[1]}" stroke="#B7864C" stroke-width="8" stroke-linecap="round"/>
+<g id="bsTies" stroke="#B88A50" stroke-width="4" stroke-linecap="round" opacity="0"></g>
+<polygon id="bsMem" points="" fill="#7F96BE" opacity=".72"/>
+<g id="bsBat" stroke="#D2AA70" stroke-width="3.2" stroke-linecap="round"></g>
+<polygon id="bsTiles" points="" fill="url(#bsTile)"/>
+<polygon id="bsTileP" points="" fill="url(#bsTile)"/>
+<polygon id="bsTileSh" points="" fill="#ffffff10"/>
+<g id="bsRoofFin" opacity="0">
+ <line x1="${D[0]}" y1="${D[1] - 2}" x2="${C[0]}" y2="${C[1] - 2}" stroke="#86391F" stroke-width="9" stroke-linecap="round"/>
+ <g stroke="#9B4528" stroke-width="2">${Array.from({ length: 13 }, (_, i) => { const x = lerp(D[0], C[0], (i + .5) / 13); return `<line x1="${r1(x)}" y1="${D[1] - 6}" x2="${r1(x)}" y2="${D[1] + 2}"/>`; }).join('')}</g>
+ <line x1="${B[0]}" y1="${B[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#EFEAE2" stroke-width="6" stroke-linecap="round"/>
+ <line x1="${C[0]}" y1="${C[1]}" x2="${EBR[0]}" y2="${EBR[1]}" stroke="#E2DCD2" stroke-width="6" stroke-linecap="round"/>
+ <line x1="${A[0]}" y1="${A[1] + 3}" x2="${B[0]}" y2="${B[1] + 3}" stroke="#EFEAE2" stroke-width="6"/>
+ <line x1="${A[0] - 4}" y1="${A[1] + 9}" x2="${B[0] + 4}" y2="${B[1] + 9}" stroke="#8E959C" stroke-width="6" stroke-linecap="round"/>
+ <path d="M${B[0] - 8} ${B[1] + 10} V432 q0 6 7 8 h6" fill="none" stroke="#8E959C" stroke-width="5" stroke-linecap="round"/>
+ <path d="M${A[0] + 10} ${A[1] + 10} V432 q0 6 -7 8 h-6" fill="none" stroke="#8E959C" stroke-width="5" stroke-linecap="round"/>
+</g>
+${OPN.map(([a, b], i) => winF(a, b, i)).join('')}
+<g id="bsWinS" opacity="0"><polygon points="${sideQuad(34, 104, OT, OB)}" fill="url(#bsGlass)"/><polygon class="glow" points="${sideQuad(34, 104, OT, OB)}" fill="#FFD27A" opacity="0"/><polygon points="${sideQuad(34, 104, OT, OB)}" fill="none" stroke="#E7E7E3" stroke-width="5"/><line x1="${P(1040, OT, 69)[0]}" y1="${P(1040, OT, 69)[1]}" x2="${P(1040, OB, 69)[0]}" y2="${P(1040, OB, 69)[1]}" stroke="#E7E7E3" stroke-width="4"/></g>
+<g id="bsDoor" opacity="0"><polygon points="${sideQuad(150, 196, 282, PT)}" fill="#6A4630"/><polygon points="${sideQuad(156, 190, 292, 330)}" fill="#A9C6E6" opacity=".8"/><polygon class="glow" points="${sideQuad(156, 190, 292, 330)}" fill="#FFD27A" opacity="0"/><circle cx="${P(1040, 352, 186)[0]}" cy="${P(1040, 352, 186)[1]}" r="2.6" fill="#E8C66A"/><polygon points="${sideQuad(150, 196, 282, PT)}" fill="none" stroke="#3F2A1D" stroke-width="3"/></g>
+<g id="bsPorch" opacity="0">${box(1040, 1098, 428, GY, 136, 210, '#B5B1AA', '#9D9993', '#CFCBC4')}${box(1040, 1070, PT, 428, 140, 206, '#BDB9B2', '#A5A19B', '#D7D3CC')}<circle id="bsLamp" cx="${P(1040, 272, 205)[0]}" cy="${P(1040, 272, 205)[1]}" r="4" fill="#E9E2D0"/></g>
+<g id="bsLad" opacity="0" stroke="#8E959C" stroke-width="3.5" stroke-linecap="round">${(() => { const a = P(1120, GY, 120), b = P(1062, 246, 120), a2 = P(1120, GY, 140), b2 = P(1062, 246, 140); let s = `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/><line x1="${a2[0]}" y1="${a2[1]}" x2="${b2[0]}" y2="${b2[1]}"/>`; for (let k = 1; k < 10; k++) { const p = k / 10; s += `<line x1="${r1(lerp(a[0], b[0], p))}" y1="${r1(lerp(a[1], b[1], p))}" x2="${r1(lerp(a2[0], b2[0], p))}" y2="${r1(lerp(a2[1], b2[1], p))}" stroke-width="2.5"/>`; } return s; })()}</g>
+<g id="bsRoofers">${worker('bsR1', '#F28C28', '#F5C518')}${worker('bsR2', '#FFFFFF', '#F28C28')}</g>
+<g id="bsBushes">${bush(500, 30, 1.1)}${bush(470, 150, .9, '#6C9E4F', '#86B967')}${bush(1080, 30, 1)}${bush(1072, 80, .8, '#6C9E4F', '#86B967')}${bush(1110, 230, 1.15)}${bush(1300, 40, .9, '#6C9E4F', '#86B967')}${bush(1395, 230, 1)}${bush(230, 40, 1.05)}</g>
+<g id="bsPal"></g>
+${worker('bsGeo', '#FFFFFF', '#F28C28')}
+<g id="bsTri" opacity="0">${(() => { const [x, y] = P(470, GY, 70); return `<g transform="translate(${x},${y})" stroke="#5B5F66" stroke-width="2.4"><line x1="0" y1="-44" x2="-12" y2="0"/><line x1="0" y1="-44" x2="12" y2="0"/><line x1="0" y1="-44" x2="2" y2="2"/><rect x="-7" y="-56" width="14" height="11" rx="2" fill="#F2B632" stroke="none"/><rect x="5" y="-53" width="7" height="5" fill="#333" stroke="none"/></g>`; })()}</g>
+${worker('bsF1', '#F5C518', '#F28C28', { tool: '<g transform="translate(0,22) rotate(-30)"><rect x="-1.2" y="-2" width="2.4" height="14" fill="#7A5A40"/><rect x="-5" y="10" width="10" height="4" rx="1" fill="#5D646C"/></g>' })}
+${worker('bsF2', '#FFFFFF', '#C8E43A', { tool: '<g transform="translate(0,22) rotate(-30)"><rect x="-1.2" y="-2" width="2.4" height="14" fill="#7A5A40"/><rect x="-5" y="10" width="10" height="4" rx="1" fill="#5D646C"/></g>' })}
+<rect id="bsBoard" x="0" y="0" width="90" height="7" rx="2" fill="#C99A5E" opacity="0"/>
+${worker('bsV', '#F28C28', '#F5C518', { tool: '<g><rect x="-1.4" y="18" width="2.8" height="44" fill="#5D646C"/><rect x="-2.6" y="58" width="5.2" height="12" rx="2" fill="#3C4147"/></g>' })}
+${worker('bsCar', '#F5C518', '#C8E43A', { tool: '<rect x="-9" y="16" width="18" height="10" rx="1" fill="#B65A3C" stroke="#8C3F28"/>' })}
+<g id="bsTruck" transform="translate(-600,0)">
+ <ellipse cx="10" cy="3" rx="190" ry="8" fill="#0002"/>
+ <rect x="-170" y="-58" width="272" height="14" rx="2" fill="#5A6470"/><rect x="-170" y="-72" width="272" height="16" rx="2" fill="#7C8794"/>
+ <g id="bsTPal"></g>
+ <path d="M108 -40 V-112 Q108 -124 120 -124 H152 Q164 -124 170 -112 L182 -84 Q186 -76 186 -66 V-40 Z" fill="#E9EEF5" stroke="#C3CCD6"/><path d="M118 -116 H150 L166 -86 H118 Z" fill="#A9C6E6"/><rect x="108" y="-70" width="78" height="6" fill="var(--accent)"/><rect x="176" y="-52" width="12" height="8" rx="2" fill="#5A6470"/><circle cx="182" cy="-60" r="3" fill="#FFE7A3"/>
+ <g transform="translate(96,-74)"><rect x="-7" y="-46" width="14" height="46" fill="#E2A21C"/><g id="bsCrane" transform="rotate(-20)"><rect x="-130" y="-52" width="136" height="9" rx="4" fill="#F2B632"/><line id="bsHook" x1="-124" y1="-44" x2="-124" y2="-10" stroke="#444" stroke-width="1.5"/></g></g>
+ <g transform="translate(-120,-20)">${wheel('bsTW1', 20)}</g><g transform="translate(-74,-20)">${wheel('bsTW2', 20)}</g><g transform="translate(140,-20)">${wheel('bsTW3', 20)}</g>
+</g>
+<g id="bsExc" transform="translate(-600,0)">
+ <ellipse cx="0" cy="3" rx="128" ry="8" fill="#0002"/>
+ <g id="bsLegs" stroke="#3E434A" stroke-width="7" stroke-linecap="round"><line id="bsLeg" x1="-98" y1="-44" x2="-112" y2="-14"/></g>
+ <g transform="translate(-104,-60)"><g id="bsBoom"><rect x="-102" y="-8" width="108" height="16" rx="7" fill="url(#bsYel)"/><rect x="-82" y="-13" width="60" height="5" rx="2.5" fill="#9AA0A6"/>
+  <g id="bsStick" transform="translate(-96,0)"><rect x="-94" y="-6" width="100" height="12" rx="6" fill="url(#bsYel)"/><rect x="-70" y="-10" width="46" height="4" rx="2" fill="#9AA0A6"/>
+   <g id="bsBkt" transform="translate(-92,0)"><path d="M2 -6 L-6 -11 L-28 -5 Q-33 7 -24 16 L-4 12 Z" fill="#4A4F57"/><path d="M-24 16 l-5 4 M-17 15 l-4 5 M-10 14 l-3 5" stroke="#4A4F57" stroke-width="3" stroke-linecap="round"/><path id="bsDirt" d="M-26 -3 Q-16 -14 -4 -6 Q-12 4 -26 4 Z" fill="#6C4B35" opacity="0"/></g>
+  </g></g></g>
+ <path d="M-110 -40 H104 Q114 -40 114 -50 V-60 H-110 Z" fill="#3E434A"/>
+ <path d="M-106 -58 H10 V-92 H100 Q112 -92 112 -80 V-58 Z" fill="url(#bsYel)"/>
+ <rect x="-78" y="-150" width="80" height="92" rx="8" fill="url(#bsYel)"/><rect x="-71" y="-142" width="66" height="50" rx="4" fill="#9CC0DC" opacity=".85"/><path d="M-64 -136 l18 0 l-26 38" stroke="#fff" stroke-opacity=".4" stroke-width="5"/><rect x="-82" y="-156" width="88" height="9" rx="3" fill="#33373D"/>
+ <circle id="bsBeacon" cx="-38" cy="-160" r="5" fill="#FF9A2E"/>
+ <rect x="30" y="-108" width="7" height="18" rx="2" fill="#3E434A"/><path d="M40 -86 h50 M40 -78 h50" stroke="#C88E14" stroke-width="2"/>
+ <path d="M70 -72 L128 -40" stroke="#E2A21C" stroke-width="10" stroke-linecap="round"/><path d="M120 -50 H152 L146 -16 H118 Z" fill="#4A4F57"/>
+ <path d="M-92 -44 a37 37 0 0 1 74 0" fill="none" stroke="#33373D" stroke-width="6"/><path d="M50 -38 a24 24 0 0 1 48 0" fill="none" stroke="#33373D" stroke-width="5"/>
+ <g transform="translate(-55,-33)">${wheel('bsEW1', 33)}</g><g transform="translate(74,-23)">${wheel('bsEW2', 23)}</g>
+</g>
+<g id="bsDust"></g><g id="bsSmoke" fill="#9AA0A8"></g>
+<g id="bsMix" transform="translate(-900,0)">
+ <ellipse cx="0" cy="3" rx="175" ry="8" fill="#0002"/>
+ <rect x="-166" y="-48" width="310" height="12" rx="2" fill="#3E434A"/>
+ <path d="M-150 -60 V-46 M-60 -56 V-46 M30 -58 V-46" stroke="#5C636B" stroke-width="7"/>
+ <g transform="rotate(-8,-40,-96)"><path d="M-150 -95 C-150 -134 -122 -142 -62 -143 L18 -141 C54 -139 62 -120 62 -97 C62 -74 54 -57 18 -55 L-62 -53 C-122 -55 -150 -60 -150 -95 Z" fill="url(#bsDrum)"/>
+  <g clip-path="url(#bsDrumC)"><g id="bsStr" fill="var(--accent)" opacity=".85">${Array.from({ length: 9 }, (_, i) => `<path d="M${-260 + i * 52} -150 l26 0 l-34 104 l-26 0 z"/>`).join('')}</g></g>
+  <ellipse cx="-150" cy="-95" rx="8" ry="30" fill="#8C939B"/><ellipse cx="-152" cy="-95" rx="4" ry="14" fill="#5C636B"/></g>
+ <path d="M-170 -140 l26 0 l-8 18 l-10 0 z" fill="#8C939B"/>
+ <g id="bsChute" transform="translate(-160,-92) rotate(75)"><path d="M-78 -6 H4 V6 H-78 Q-84 0 -78 -6 Z" fill="#9AA1A9"/><path d="M-78 -2 H2" stroke="#6E757D" stroke-width="2"/></g>
+ <rect id="bsRev" x="-170" y="-60" width="6" height="8" fill="#FF9A2E" opacity="0"/>
+ <path d="M70 -38 V-114 Q70 -126 82 -126 H116 Q128 -126 134 -114 L148 -80 Q152 -72 152 -62 V-38 Z" fill="#F4F6F8" stroke="#C9CED4"/><path d="M80 -118 H114 L130 -82 H80 Z" fill="#A9C6E6"/><rect x="70" y="-70" width="82" height="7" fill="var(--accent)"/><circle cx="148" cy="-56" r="3" fill="#FFE7A3"/><rect x="138" y="-46" width="16" height="8" rx="2" fill="#3E434A"/>
+ <g transform="translate(-124,-21)">${wheel('bsMW1', 21)}</g><g transform="translate(-80,-21)">${wheel('bsMW2', 21)}</g><g transform="translate(104,-21)">${wheel('bsMW3', 21)}</g>
+</g>
+<path id="bsPour" d="" fill="none" stroke="#A3A8AE" stroke-width="10" stroke-linecap="round" opacity="0"/>
+<g id="bsCarG" transform="translate(2200,0)">${(() => `<ellipse cx="0" cy="3" rx="92" ry="7" fill="#0002"/><path d="M-92 -18 Q-94 -44 -70 -48 L-48 -50 L-28 -76 Q-22 -82 -10 -82 H42 Q54 -82 62 -72 L80 -50 Q96 -46 96 -30 V-14 Q96 -8 90 -8 H-88 Q-92 -8 -92 -18 Z" fill="var(--accent)"/><path d="M-22 -72 H6 V-52 H-38 Z M14 -72 H40 Q46 -72 52 -66 L64 -52 H14 Z" fill="#CFE0F0"/><rect x="-92" y="-30" width="188" height="4" fill="#00000022"/><g transform="translate(-52,-12)">${wheel('bsCW1', 16)}</g><g transform="translate(58,-12)">${wheel('bsCW2', 16)}</g>`)()}</g>
+${worker('bsFa', '', '#6C7FF0', { civil: 1, pants: '#2E3550', hair: '#3B2A20' })}${worker('bsFb', '', '#E86C6C', { civil: 1, pants: '#3D3B44', hair: '#7A4A2A' })}${worker('bsFc', '', '#F2B632', { civil: 1, pants: '#3C5A86', hair: '#B07A45', s: .62 })}
+<rect id="bsFade" width="1600" height="620" fill="#F1F4FB" opacity="0" pointer-events="none"/>
+</svg>`;
+    host.innerHTML = S;
+    const svg = $('svg', host), E = id => svg.getElementById(id) || host.querySelector('#' + id);
+    const $e = {};
+    ['bsSkyA', 'bsSkyB', 'bsGrA', 'bsGrB', 'bsSun', 'bsSunH', 'bsClouds', 'bsBirds', 'bsDigR', 'bsRebR', 'bsFwR', 'bsSand', 'bsFw', 'bsReb', 'bsConc', 'bsConT', 'bsBack', 'bsWp', 'bsStoneF', 'bsTree', 'bsCabin', 'bsPath', 'bsPathL', 'bsRing', 'bsStakes', 'bsMound', 'bsSlab', 'bsPlR', 'bsWB', 'bsWL', 'bsWLs', 'bsGL', 'bsM1', 'bsM2', 'bsRB', 'bsWF', 'bsWFp', 'bsOpF', 'bsWR', 'bsWRs', 'bsOpR', 'bsTopF', 'bsTopR', 'bsGR', 'bsGRs', 'bsMau', 'bsBS', 'bsRF', 'bsRidge', 'bsTies', 'bsMem', 'bsBat', 'bsTiles', 'bsTileP', 'bsTileSh', 'bsRoofFin', 'bsWin0', 'bsWin1', 'bsWin2', 'bsWinS', 'bsDoor', 'bsPorch', 'bsLamp', 'bsLad', 'bsR1', 'bsR2', 'bsBushes', 'bsPal', 'bsGeo', 'bsTri', 'bsF1', 'bsF2', 'bsBoard', 'bsV', 'bsCar', 'bsTruck', 'bsTPal', 'bsCrane', 'bsHook', 'bsExc', 'bsLeg', 'bsBoom', 'bsStick', 'bsBkt', 'bsDirt', 'bsBeacon', 'bsDust', 'bsMix', 'bsStr', 'bsChute', 'bsRev', 'bsPour', 'bsCarG', 'bsFa', 'bsFb', 'bsFc', 'bsFade',
+      'bsEW1', 'bsEW2', 'bsMW1', 'bsMW2', 'bsMW3', 'bsTW1', 'bsTW2', 'bsTW3', 'bsCW1', 'bsCW2'].forEach(k => { $e[k] = E(k); });
+    const at = (el, k, v) => { if (el && el.__a !== undefined && el['__' + k] === v) return; el.setAttribute(k, v); el['__' + k] = v; el.__a = 1; };
+    const op = (el, v) => at(el, 'opacity', r1(v * 100) / 100 + '');
+    const tr = (el, v) => at(el, 'transform', v);
+
+    /* статические подсветки и кусочки, которые зависят от геометрии */
+    const rf = [], N_RF = 13; for (let i = 0; i < N_RF; i++) rf.push(XL + 12 + i * (XR - XL - 24) / (N_RF - 1));
+    $e.bsRF.innerHTML = rf.map((x, i) => `<line data-i="${i}" x1="0" y1="0" x2="0" y2="0"/>`).join('');
+    $e.bsRB.innerHTML = rf.map(x => { const a = P(x, YR, DR), b = P(x, YE, DB); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; }).join('') ;
+    $e.bsTies.innerHTML = rf.filter((_, i) => i % 2 === 0).map(x => { const a = P(x, 176, 61), b = P(x, 176, 179); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; }).join('');
+    const NB = 12; $e.bsBat.innerHTML = Array.from({ length: NB }, (_, k) => { const f = (k + .5) / NB, a = onSlope(0, f), b = onSlope(1, f); return `<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" opacity="0"/>`; }).join('');
+    $e.bsStakes.innerHTML = [[536, 0], [1064, 0], [1064, 252], [536, 252]].map(([x, d]) => { const [a, b] = P(x, GY, d); return `<g opacity="0"><rect x="${a - 2}" y="${b - 18}" width="4" height="20" fill="#C99A5E"/><rect x="${a - 2}" y="${b - 18}" width="4" height="4" fill="#E85C4A"/></g>`; }).join('') + `<polygon points="${pts([[536, GY - 14, 0], [1064, GY - 14, 0], [1064, GY - 14, 252], [536, GY - 14, 252]])}" fill="none" stroke="#E85C4A" stroke-width="1.6" stroke-dasharray="1000" stroke-dashoffset="1000" opacity=".9"/>`;
+    const stakes = [...$e.bsStakes.children];
+    $e.bsPathL.innerHTML = Array.from({ length: 16 }, (_, k) => { const x = 1100 + k * 21; const a = P(x, GY, 150), b = P(x, GY, 196); return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`; }).join('');
+    /* поддоны с кирпичом */
+    const pal = (id, x, d) => { const [px, py] = P(x, GY, d); return `<g id="${id}" opacity="0" data-x="${px}" data-y="${py}"><g class="pb">${box(-22, 22, -30, 0, 0, 30, 'url(#bsBrick)', '#9C4C33', '#C46A4A')}</g><rect x="-24" y="-1" width="48" height="6" fill="#B88A50"/></g>`; };
+    $e.bsPal.innerHTML = pal('bsP1', 0, 0) + pal('bsP2', 0, 0);
+    const PAL = [E('bsP1'), E('bsP2')], PALG = [[440, 30], [500, 38]];
+    $e.bsTPal.innerHTML = '';
+    /* окна: проёмы в стенах */
+    $e.bsOpF.innerHTML = OPN.map(([a, b]) => `<rect x="${a}" y="${OT}" width="${b - a}" height="0" fill="#2F3440"/><rect x="${a - 8}" y="${OT - 9}" width="${b - a + 16}" height="9" fill="#A9A49C" opacity="0"/>`).join('');
+    const opF = [...$e.bsOpF.children];
+    $e.bsOpR.innerHTML = `<polygon points="" fill="#262A33"/><polygon points="" fill="#262A33"/>`;
+    const opR = [...$e.bsOpR.children];
+    const bushes = [...$e.bsBushes.children];
+    const GLOW = [...svg.querySelectorAll('.glow')];
+    E('bsSmoke').innerHTML = Array.from({ length: 10 }, () => '<circle r="5" opacity="0"/>').join('');
+    const SMK = [...E('bsSmoke').children];
+    const smoke = (list, x, y, on, t, k) => list.forEach((c, i) => { const ph = ((t * .9 + i / list.length + k) % 1); const v = on ? (1 - ph) * .5 : 0; op(c, v); if (v > 0) { at(c, 'cx', r1(x - ph * 26 + Math.sin(ph * 6 + i) * 4)); at(c, 'cy', r1(y - ph * 44)); at(c, 'r', r1(4 + ph * 9)); } });
+    const dust = []; $e.bsDust.innerHTML = Array.from({ length: 7 }, () => `<circle r="3.4" fill="#6C4B35" opacity="0"/>`).join(''); dust.push(...$e.bsDust.children);
+
+    /* ---------- анимация фигурок ---------- */
+    const pose = (el, o) => {
+      const g = el.firstChild; const q = n => g.querySelector(n);
+      tr(q('.lg1').firstChild, `rotate(${r1(o.l1 || 0)})`); tr(q('.lg2').firstChild, `rotate(${r1(o.l2 || 0)})`);
+      tr(q('.ar1').firstChild, `rotate(${r1(o.a1 || 0)})`); tr(q('.ar2').firstChild, `rotate(${r1(o.a2 || 0)})`);
+    };
+    const place = (el, x, y, flip, vis = 1, sc = 1) => { tr(el, `translate(${r1(x)},${r1(y)}) scale(${flip ? -sc : sc},${sc})`); op(el, vis); };
+    const walk = (el, x, y, ph, flip, vis = 1, sc = 1) => { const s = Math.sin(ph); place(el, x, y - Math.abs(s) * 1.5, flip, vis, sc); pose(el, { l1: s * 26, l2: -s * 26, a1: -s * 22, a2: s * 22 }); };
+
+    /* ---------- главный кадр ---------- */
+    let lastStage = -1;
+    function frame(t) {
+      /* небо и солнце */
+      const dusk = ease(seg(t, 67, 72.5));
+      at($e.bsSkyA, 'stop-color', lerpC('BCD3F1', '8D9BD6', dusk)); at($e.bsSkyB, 'stop-color', lerpC('F1F4FB', 'FFD2A6', dusk));
+      const sp = t / 74, sx = lerp(240, 1380, sp), sy = 150 - Math.sin(sp * Math.PI) * 80 + dusk * 120;
+      at($e.bsSun, 'cx', r1(sx)); at($e.bsSun, 'cy', r1(sy)); at($e.bsSunH, 'cx', r1(sx)); at($e.bsSunH, 'cy', r1(sy));
+      at($e.bsSun, 'fill', lerpC('FFE7A3', 'FFAE6B', dusk));
+      tr($e.bsClouds, `translate(${r1(-((t * 9) % 700))},0)`);
+      const bp = (t % 19) / 19; tr($e.bsBirds, `translate(${r1(lerp(-80, 1700, bp))},${r1(150 + Math.sin(bp * 9) * 12)})`);
+      const lawn = ease(seg(t, 64, 66.5)); at($e.bsGrA, 'stop-color', lerpC('9DC47A', '8CC266', lawn)); at($e.bsGrB, 'stop-color', lerpC('C2DCA0', 'B6DD8E', lawn));
+
+      /* 1. разметка */
+      const geoIn = seg(t, .2, 1.2), geoOut = seg(t, 3.6, 4.4);
+      walk($e.bsGeo, ...P(lerp(330, 430, eo(geoIn)), GY, 66), geoIn < 1 ? t * 9 : 0, false, 1 - geoOut);
+      if (geoIn >= 1) pose($e.bsGeo, { a1: -70 + Math.sin(t * 3) * 4, a2: -40 });
+      op($e.bsTri, seg(t, .6, 1.2) * (1 - geoOut));
+      stakes.slice(0, 4).forEach((s, i) => op(s, seg(t, 1 + i * .45, 1.3 + i * .45) * (1 - seg(t, 16, 17))));
+      const str = stakes[4]; at(str, 'stroke-dashoffset', r1(1000 * (1 - seg(t, 2.4, 3.8)))); op(str, .9 * (1 - seg(t, 7, 9)));
+
+      /* 2. экскаватор */
+      let ex, pr;
+      if (t < 4.2) ex = -500; else if (t < 7) ex = lerp(-320, 686, eo(seg(t, 4.2, 7)));
+      else if (t < 14.6) ex = lerp(686, 1214, seg(t, 7.2, 14.4)); else ex = lerp(1214, 1950, ei(seg(t, 14.6, 16.4)));
+      const digging = t > 7 && t < 14.6;
+      const blend = digging ? Math.min(seg(t, 7, 7.5), 1 - seg(t, 14.2, 14.6)) : 0;
+      const ph = ((t - 7) / 1.6) % 1;
+      const K = [[30, -40, 0], [3, -95, -25], [9, -132, 62], [40, -78, 62], [36, -58, -38], [30, -40, 0]], KT = [0, .25, .45, .65, .82, 1];
+      let ki = 0; while (ki < KT.length - 2 && ph > KT[ki + 1]) ki++;
+      const kp = ease((ph - KT[ki]) / (KT[ki + 1] - KT[ki])), kd = K[ki].map((v, j) => lerp(v, K[ki + 1][j], kp));
+      const tp = [76, -102, 85];
+      const th1 = lerp(tp[0], kd[0], blend), th2 = lerp(tp[1], kd[1], blend), bk = lerp(tp[2], kd[2], blend);
+      const [eX, eY] = P(ex, GY, 110);
+      tr($e.bsExc, `translate(${r1(eX)},${r1(eY)})`);
+      tr($e.bsBoom, `rotate(${r1(th1)})`); tr($e.bsStick, `translate(-96,0) rotate(${r1(th2 - th1)})`); tr($e.bsBkt, `translate(-92,0) rotate(${r1(bk)})`);
+      at($e.bsLeg, 'y2', r1(lerp(-14, 2, blend)));
+      ['bsEW1', 'bsEW2'].forEach((k, i) => tr($e[k], `rotate(${r1(ex / (i ? 23 : 33) * 57.3)})`));
+      op($e.bsBeacon, .4 + .6 * (Math.sin(t * 12) > 0 ? 1 : 0));
+      const full = digging && ph > .42 && ph < .82;
+      smoke(SMK.slice(0, 5), eX + 33, eY - 110, ex > -200 && ex < 1700, t, 0);
+      op($e.bsDirt, full ? 1 : 0);
+      const digX = cl(lerp(536, 1064, seg(t, 7.3, 14.4)), 536, 1064);
+      at($e.bsDigR, 'width', r1(digX - 536));
+      const dumpP = digging ? seg(ph, .8, 1) : 0;
+      dust.forEach((c, i) => { const v = dumpP > 0 && dumpP < 1; op(c, v ? 1 - dumpP * .6 : 0); if (v) { const bx = eX - 215 + i * 6 - 18, by = eY - 120 + dumpP * dumpP * 90 + i * 3; at(c, 'cx', r1(bx)); at(c, 'cy', r1(by)); } });
+      /* отвал грунта */
+      const mF = 1 - ease(seg(t, 31, 32.6));
+      if (digX > 540 && mF > 0) { const xs = []; for (let x = 536; x <= digX; x += 22) xs.push(x); xs.push(digX); const top = xs.slice().reverse().map(x => P(x, GY - (17 + 6 * Math.sin(x / 19) + 3 * Math.sin(x / 7)) * mF * Math.min(1, (digX - x) / 40 + .35), 56)); at($e.bsMound, 'points', [P(536, GY, 44), P(digX, GY, 44), P(digX + 10, GY, 66), P(536, GY, 66)].map(p => p.join(',')).join(' ') + ' ' + top.map(p => p.join(',')).join(' ')); op($e.bsMound, 1); }
+      else op($e.bsMound, 0);
+      /* траншея на поверхности */
+      const ringP = digX > 537 ? 1 : 0;
+      if (ringP) {
+        const xr = digX, ring = [[536, GY, 0], [xr, GY, 0], [xr, GY, 24], [Math.min(xr, 560), GY, 24], [Math.min(xr, 560), GY, Math.min(252, 252 * (xr - 536) / 60)], [536, GY, Math.min(252, 252 * (xr - 536) / 60)]];
+        at($e.bsRing, 'points', pts(ring) + (xr > 600 ? ' ' + pts([[536, GY, 228], [xr, GY, 228], [xr, GY, 252], [536, GY, 252]]) : ''));
+      }
+      op($e.bsRing, ringP * (1 - seg(t, 31.5, 33)));
+      const conP = seg(t, 25.4, 29.4);
+      at($e.bsRing, 'fill', lerpC('3B291E', 'A3A8AE', ease(conP)));
+
+      /* 3. опалубка и арматура */
+      op($e.bsSand, seg(t, 16, 16.8));
+      op($e.bsFw, seg(t, 16.6, 17) * (1 - seg(t, 31, 32)));
+      at($e.bsFwR, 'width', r1(lerp(0, 540, seg(t, 16.8, 19.4))));
+      op($e.bsReb, seg(t, 19.2, 19.5)); at($e.bsRebR, 'width', r1(lerp(0, 520, seg(t, 19.2, 21.6))));
+      const fwIn = seg(t, 16, 18.6), fwOut = seg(t, 21.8, 22.6);
+      if (t > 15.8 && t < 22.8) {
+        walk($e.bsF1, ...P(lerp(330, 640, eo(fwIn)), GY, 28), fwIn < 1 ? t * 9 : 0, false, 1 - fwOut);
+        if (fwIn >= 1) pose($e.bsF1, { a1: -50 + Math.sin(t * 14) * 40, a2: 10 });
+        else pose($e.bsF1, { l1: Math.sin(t * 9) * 26, l2: -Math.sin(t * 9) * 26, a1: -100, a2: -100 });
+        const [b1x, b1y] = P(lerp(330, 640, eo(fwIn)), GY, 28); tr($e.bsBoard, `translate(${r1(b1x - 45)},${r1(b1y - 76)})`); op($e.bsBoard, fwIn < 1 ? 1 - fwOut : 0);
+        const f2In = seg(t, 16.8, 18.8); walk($e.bsF2, ...P(lerp(1300, 900, eo(f2In)), GY, 30), f2In < 1 ? t * 9 : 0, true, 1 - fwOut);
+        if (f2In >= 1) pose($e.bsF2, { a1: -50 + Math.sin(t * 13 + 1) * 40, a2: 10 });
+      } else { op($e.bsF1, 0); op($e.bsF2, 0); op($e.bsBoard, 0); }
+
+      /* 4. бетон */
+      let mx;
+      if (t < 22) mx = 2100; else if (t < 24.8) mx = lerp(1950, 1245, eo(seg(t, 22, 24.8))); else if (t < 29.8) mx = 1245; else mx = lerp(1245, 2100, ei(seg(t, 29.8, 31.8)));
+      const [mX, mY] = P(mx, GY, 80);
+      tr($e.bsMix, `translate(${r1(mX)},${r1(mY)})`);
+      ['bsMW1', 'bsMW2', 'bsMW3'].forEach(k => tr($e[k], `rotate(${r1(mx / 21 * 57.3)})`));
+      tr($e.bsStr, `translate(${r1((t * 34) % 52)},0)`);
+      smoke(SMK.slice(5), mX + 140, mY - 50, mx < 2000 && t > 22 && t < 31.6, t, .3);
+      op($e.bsRev, t > 22 && t < 24.8 && Math.sin(t * 14) > 0 ? 1 : 0);
+      const ch = t < 24.8 ? 75 : t < 25.3 ? lerp(75, -24, ease(seg(t, 24.8, 25.3))) : t < 29.4 ? -24 : lerp(-24, 75, ease(seg(t, 29.4, 29.8)));
+      tr($e.bsChute, `translate(-160,-92) rotate(${r1(ch)})`);
+      const pourOn = t > 25.3 && t < 29.4;
+      if (pourOn) {
+        const tipX = mX - 160 - Math.cos(ch * Math.PI / 180) * 80, tipY = mY - 92 - Math.sin(ch * Math.PI / 180) * 80, ty = 516 - 102 * ease(conP);
+        at($e.bsPour, 'd', `M${r1(tipX)} ${r1(tipY)} Q${r1(tipX - 18)} ${r1(tipY + 16)} ${r1(1030 + Math.sin(t * 9) * 3)} ${r1(Math.min(ty, 438))}`);
+      }
+      op($e.bsPour, pourOn ? 1 : 0);
+      const ch2 = 102 * ease(conP); at($e.bsConc, 'y', r1(516 - ch2)); at($e.bsConc, 'height', r1(ch2));
+      op($e.bsConT, conP > 0 && conP < 1 ? 1 : 0); at($e.bsConT, 'y', r1(516 - ch2));
+      const vIn = seg(t, 24.6, 25.6), vOut = seg(t, 30, 30.8);
+      if (t > 24.4 && t < 31) { place($e.bsV, ...P(900 + Math.sin(t * 40) * .8, GY, 30), true, vIn * (1 - vOut)); pose($e.bsV, { a1: -8, a2: -30 }); } else op($e.bsV, 0);
+      /* распалубка, гидроизоляция, обратная засыпка */
+      op($e.bsBack, seg(t, 31.4, 32.4)); op($e.bsWp, seg(t, 31.8, 32.6));
+      op($e.bsSlab, seg(t, 32.2, 33)); op($e.bsPlR, seg(t, 32.2, 33));
+      op($e.bsStoneF, seg(t, 64, 65.2));
+
+      /* 5. кирпич: манипулятор и поддоны */
+      let tx;
+      if (t < 33) tx = -700; else if (t < 34.6) tx = lerp(-460, 240, eo(seg(t, 33, 34.6))); else if (t < 35.9) tx = 240; else tx = lerp(240, -620, ei(seg(t, 35.9, 37.4)));
+      const [tX, tY] = P(tx, GY, 100); tr($e.bsTruck, `translate(${r1(tX)},${r1(tY)})`);
+      ['bsTW1', 'bsTW2', 'bsTW3'].forEach(k => tr($e[k], `rotate(${r1(tx / 20 * 57.3)})`));
+      const wallP = seg(t, 36.5, 45.5);
+      PAL.forEach((pl, i) => {
+        const p = ease(seg(t, 34.7 + i * .55, 35.3 + i * .55));
+        const bedX = tX - 100 + i * 64, bedY = tY - 72, [gx, gy] = P(PALG[i][0], GY, PALG[i][1]);
+        const x = lerp(bedX, gx, p), y = lerp(bedY, gy, p) - Math.sin(p * Math.PI) * 46;
+        const vis = t > 33 ? 1 - seg(t, 46.5, 47.5) : 0;
+        tr(pl, `translate(${r1(x)},${r1(y)})`); op(pl, vis);
+        tr(pl.querySelector('.pb'), `scale(1,${r1(lerp(1, .25, wallP) * 100) / 100})`);
+      });
+      const crP = seg(t, 34.6, 35.9); tr($e.bsCrane, `rotate(${r1(-20 + Math.sin(crP * Math.PI * 2) * 14)})`);
+
+      /* стены */
+      const NC = 16, cf = wallP * NC, cn = Math.floor(cf + 1e-6), cfr = cf - cn, h = Math.min(WH, cn * 11), y0 = PT - h;
+      at($e.bsWF, 'y', y0); at($e.bsWF, 'height', h);
+      const pw = cn < NC ? 480 * cfr : 0; at($e.bsWFp, 'y', y0 - 11); at($e.bsWFp, 'height', pw > 0 ? 11 : 0); at($e.bsWFp, 'width', r1(pw));
+      OPN.forEach(([a, b], i) => { const top = Math.max(OT, y0), hh = Math.max(0, OB - top); at(opF[i * 2], 'y', top); at(opF[i * 2], 'height', hh); op(opF[i * 2 + 1], y0 <= OT - 9 ? 1 : 0); });
+      const hb = h + (pw > 0 ? 11 * cfr : 0);
+      const wq = (x, d0, d1, hh) => pts([[x, PT, d0], [x, PT, d1], [x, PT - hh, d1], [x, PT - hh, d0]]);
+      at($e.bsWB, 'y', r1(PT - hb)); at($e.bsWB, 'height', r1(hb)); at($e.bsWB, 'x', r1(P(560, 0, 240)[0]));
+      at($e.bsWL, 'points', hb > 0 ? wq(560, 0, 240, hb) : ''); at($e.bsWLs, 'points', hb > 0 ? wq(560, 0, 240, hb) : '');
+      at($e.bsWR, 'points', hb > 0 ? wq(1040, 0, 240, hb) : ''); at($e.bsWRs, 'points', hb > 0 ? wq(1040, 0, 240, hb) : '');
+      const sideOp = (d0, d1, yt, yb) => { const top = Math.max(yt, PT - hb); return top < yb ? sideQuad(d0, d1, top, yb) : ''; };
+      at(opR[0], 'points', sideOp(34, 104, OT, OB)); at(opR[1], 'points', sideOp(150, 196, 282, PT));
+      if (hb > 0) { const yt = PT - hb; at($e.bsTopF, 'points', pts([[560, yt, 0], [1040, yt, 0], [1026, yt, 14], [574, yt, 14]])); at($e.bsTopR, 'points', pts([[1026, yt, 14], [1040, yt, 0], [1040, yt, 240], [1026, yt, 226]])); }
+      else { at($e.bsTopF, 'points', ''); at($e.bsTopR, 'points', ''); }
+      op($e.bsTopF, t < 48.6 ? 1 : 0); op($e.bsTopR, t < 48.6 ? 1 : 0);
+      /* фронтоны */
+      const gh = ease(seg(t, 45.6, 47.8));
+      const gab = x => { const L = WT - gh * (WT - YR), d1 = WT - L, d2 = 240 - d1; return gh > 0 ? pts([[x, WT, 0], [x, WT, 240], [x, L, d2], [x, L, d1]]) : ''; };
+      at($e.bsGR, 'points', gab(1040)); at($e.bsGRs, 'points', gab(1040)); at($e.bsGL, 'points', gab(560));
+      /* каменщики */
+      const mIn = seg(t, 36.2, 36.8), mOut = seg(t, 47.6, 48.2);
+      const feet = Math.min(PT - 33, PT - hb + 26);
+      [[$e.bsM1, 700, 0], [$e.bsM2, 930, 1.3]].forEach(([el, x, o]) => {
+        if (t > 36 && t < 48.4) { const [px] = P(x, 0, 110); place(el, px + Math.sin(t * .7 + o) * 30, feet, o > 0, mIn * (1 - mOut)); const c = Math.sin(t * 5 + o); pose(el, { a1: -60 + c * 35, a2: -30 + c * 10 }); }
+        else op(el, 0);
+      });
+      /* подносчик кирпича */
+      if (t > 36.3 && t < 47.6) { const cyc = ((t - 36.3) / 3.2) % 1, go = cyc < .5, p = go ? cyc * 2 : (cyc - .5) * 2, x = go ? lerp(450, 540, ease(p)) : lerp(540, 450, ease(p)); walk($e.bsCar, ...P(x, GY, 22), t * 9, !go, seg(t, 36.3, 36.8) * (1 - seg(t, 47, 47.6))); pose($e.bsCar, { l1: Math.sin(t * 9) * 24, l2: -Math.sin(t * 9) * 24, a1: go ? -95 : 0, a2: go ? -95 : 0 }); const br = $e.bsCar.querySelector('.ar1 rect:last-of-type'); if (br) op(br, go ? 1 : 0); }
+      else op($e.bsCar, 0);
+
+      /* 6. стропила */
+      op($e.bsMau, seg(t, 48, 48.6));
+      op($e.bsRB, seg(t, 48.8, 49.4));
+      const rfP = seg(t, 48.8, 52.6);
+      [...$e.bsRF.children].forEach((ln, i) => { const p = ease(cl(rfP * N_RF - i)), a = P(rf[i], YE, DE), b = P(rf[i], YR, DR); at(ln, 'x1', a[0]); at(ln, 'y1', a[1]); at(ln, 'x2', r1(lerp(a[0], b[0], p))); at(ln, 'y2', r1(lerp(a[1], b[1], p))); op(ln, p > 0 ? 1 : 0); });
+      const rg = ease(seg(t, 49.2, 50.4)); at($e.bsRidge, 'x2', r1(lerp(D[0], C[0], rg))); at($e.bsRidge, 'y2', C[1]); op($e.bsRidge, rg > 0 ? 1 : 0);
+      op($e.bsTies, seg(t, 51.6, 52.6));
+      /* 7. кровля */
+      const fm = ease(seg(t, 54, 55.2));
+      const band = (f0, f1, fx = 1) => { const a = onSlope(0, f0), b = onSlope(fx, f0), c = onSlope(fx, f1), d = onSlope(0, f1); return [a, b, c, d].map(p => r1(p[0]) + ',' + r1(p[1])).join(' '); };
+      at($e.bsMem, 'points', fm > 0 ? band(0, fm) : '');
+      [...$e.bsBat.children].forEach((ln, k) => op(ln, seg(t, 55 + k * .1, 55.2 + k * .1)));
+      const NR = 14, tf = seg(t, 56, 59.4) * NR, tn = Math.floor(tf + 1e-6), tfr = tf - tn;
+      at($e.bsTiles, 'points', tn > 0 ? band(0, tn / NR) : '');
+      at($e.bsTileP, 'points', tn < NR && tfr > 0 ? band(tn / NR, (tn + 1) / NR, tfr) : '');
+      at($e.bsTileSh, 'points', tn > 0 ? band(0, tn / NR) : '');
+      op($e.bsBS, seg(t, 57.5, 59));
+      op($e.bsRoofFin, seg(t, 59.2, 59.9));
+      /* кровельщики */
+      const rOn = t > 48.4 && t < 60.2, rv = seg(t, 48.4, 48.9) * (1 - seg(t, 59.6, 60.2));
+      [[$e.bsR1, .3, 0], [$e.bsR2, .72, 1.7]].forEach(([el, fx, o]) => {
+        if (!rOn) { op(el, 0); return; }
+        let x, y;
+        if (t < 54) { const xw = lerp(XL, XR, fx + Math.sin(t * .6 + o) * .05); [x, y] = P(xw, WT - 3, 30); }
+        else { const f = cl((tf + .6) / NR, .06, .96); [x, y] = onSlope(fx, f); y -= 2; }
+        place(el, x, y, o > 0, rv); const c = Math.sin(t * 6 + o); pose(el, { a1: -70 + c * 30, a2: -20, l1: t > 54 ? 20 : 0, l2: t > 54 ? -30 : 0 });
+      });
+      op($e.bsLad, seg(t, 48.2, 48.8) * (1 - seg(t, 63, 63.8)));
+
+      /* 8. окна и двери */
+      [0, 1, 2].forEach(i => { const p = ease(seg(t, 60 + i * .55, 60.7 + i * .55)); op($e['bsWin' + i], p); tr($e['bsWin' + i], `translate(0,${r1((1 - p) * -10)})`); });
+      op($e.bsWinS, ease(seg(t, 61.7, 62.4))); op($e.bsDoor, ease(seg(t, 62.3, 63))); op($e.bsPorch, ease(seg(t, 63, 63.8)));
+      const glow = ease(seg(t, 70, 71.6));
+      GLOW.forEach(g => op(g, glow * .8));
+      at($e.bsLamp, 'fill', glow > .5 ? '#FFD27A' : '#E9E2D0');
+
+      /* 9. благоустройство */
+      op($e.bsCabin, 1 - seg(t, 64, 65));
+      const pp = ease(seg(t, 64.5, 66));
+      at($e.bsPath, 'points', pp > 0 ? pts([[1098, GY, 150], [lerp(1098, 1430, pp), GY, 150], [lerp(1098, 1430, pp), GY, 196], [1098, GY, 196]]) : '');
+      op($e.bsPath, pp > 0 ? 1 : 0); op($e.bsPathL, pp);
+      bushes.forEach((b, i) => { const p = seg(t, 65 + i * .22, 65.6 + i * .22), s = p < 1 ? eo(p) * (1 + Math.sin(p * Math.PI) * .15) : 1; tr(b, `translate(${b.dataset.x},${b.dataset.y}) scale(${r1(s * 100) / 100})`); });
+      const tg = eo(seg(t, 65.5, 67.2)); const [tX0, tY0] = P(330, GY, 250); tr($e.bsTree, `translate(${r1(tX0 * (1 - tg))},${r1(tY0 * (1 - tg))}) scale(${r1(tg * 100) / 100})`);
+      let cx2 = t < 66 ? 2200 : t < 68.4 ? lerp(1900, 1290, eo(seg(t, 66, 68.4))) : 1290;
+      const [cX, cY] = P(cx2, GY, 250); tr($e.bsCarG, `translate(${r1(cX)},${r1(cY)}) scale(-1,1)`);
+      ['bsCW1', 'bsCW2'].forEach(k => tr($e[k], `rotate(${r1(cx2 / 16 * 57.3)})`));
+      const fam = seg(t, 68.6, 72.4), famOut = seg(t, 72.4, 73.2);
+      [[$e.bsFa, 0, 1], [$e.bsFb, 18, 1], [$e.bsFc, 9, .62]].forEach(([el, off, sc]) => {
+        if (t < 68.4 || t > 73.4) { op(el, 0); return; }
+        const p = ease(cl(fam * 1.05 - off / 400)); const x = lerp(1250, 1112, p), d = lerp(228, 173 + (off - 9) * .6, p);
+        walk(el, ...P(x + off * .6, GY, d), t * 8 + off, true, seg(t, 68.4, 68.9) * (1 - famOut), sc);
+      });
+
+      /* затемнение для перехода в начало */
+      op($e.bsFade, Math.max(seg(t, 75.2, 76), 1 - seg(t, 0, .6)));
+
+      /* подпись и трек */
+      let si = ST.findIndex(s => t < s[1]); if (si < 0) si = ST.length - 1;
+      if (si !== lastStage) {
+        lastStage = si; $('#bsNum').textContent = `Этап ${si + 1} из ${ST.length}`; $('#bsName').textContent = ST[si][2]; $('#bsDesc').textContent = ST[si][3];
+        TB.forEach((b, i) => { b.classList.toggle('on', i === si); b.classList.toggle('done', i < si); b.setAttribute('aria-selected', i === si); });
+      }
+      $('#bsDay').textContent = t >= 72 ? '≈ 7 месяцев' : 'День ' + dayOf(t);
+      TB.forEach((b, i) => b.style.setProperty('--p', r1(seg(t, ST[i][0], ST[i][1]) * 100) + '%'));
+    }
+
+    /* ---------- управление ---------- */
+    const track = $('#bsTrack');
+    track.innerHTML = ST.map((s, i) => `<button type="button" role="tab" data-i="${i}"><i>${i + 1}</i><span>${s[2]}</span><b></b></button>`).join('');
+    const TB = [...track.children];
+    let T = 0, playing = !reduceMotion, visible = false, last = 0, raf = 0;
+    const loop = now => {
+      raf = 0; if (!visible) return;
+      const dt = Math.min(.1, (now - (last || now)) / 1000); last = now;
+      if (playing) { T += dt; if (T >= T_END) T = 0; }
+      frame(T);
+      if (playing) raf = requestAnimationFrame(loop);
+    };
+    const kick = () => { if (!raf && visible) { last = 0; raf = requestAnimationFrame(loop); } };
+    const setPlay = v => { playing = v; $('#bsBox').classList.toggle('paused', !v); $('#bsPlay').setAttribute('aria-label', v ? 'Пауза' : 'Смотреть'); if (v) kick(); };
+    $('#bsPlay').addEventListener('click', () => { if (!playing && T >= 73.9) T = 0; setPlay(!playing); if (!playing) frame(T); });
+    $('#bsRe').addEventListener('click', () => { T = 0; frame(T); setPlay(true); });
+    track.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; T = reduceMotion ? ST[i][1] - .01 : ST[i][0] + .01; if (i === 0 && !reduceMotion) T = .7; frame(T); if (!reduceMotion) setPlay(true); });
+    const io = new IntersectionObserver(es => es.forEach(en => { visible = en.isIntersecting; if (visible) kick(); }), { threshold: .2 });
+    io.observe(host);
+    const fitView = () => at(svg, 'viewBox', innerWidth < 700 ? '50 0 1600 620' : '0 0 1600 620');
+    addEventListener('resize', fitView); fitView();
+    if (reduceMotion) { T = 73.9; setPlay(false); }
+    host.__seek = t => { T = t; playing = false; frame(T); };
+    frame(T);
+  }
+}
 
 })();
 </script>
