@@ -110,7 +110,23 @@
     const cover = find('#cover'), feature = find('#feature');
     cover.innerHTML = covers[id]?.() || '';
     feature.innerHTML = features[id]?.() || '';
+    const why = find('#why'), strip = find('.marquee'), catalog = find('#projects');
+    // Keep a single set of links, filters and controls as the section order changes.
+    if (id === 'grove') catalog.after(strip, why);
+    else if (id === 'original') feature.after(strip, why);
+    else { feature.after(why); catalog.after(strip); }
+    find('.studio-steps')?.remove();
+    find('.studio-about')?.remove();
     if (id === 'monolit') {
+      why.insertAdjacentHTML('afterend', `<section class="studio-steps">
+        <div class="wrap">
+          <h2>От идеи до ключей<br>в четыре шага</h2>
+          <a href="#contact"><span>01</span>Знакомство<br>и участок</a>
+          <a href="#price"><span>02</span>Проект<br>и смета</a>
+          <a href="#stroim"><span>03</span>Строительство</a>
+          <a href="#real"><span>04</span>Готовый дом</a>
+        </div>
+      </section>`);
       const images = ['monolit', 'mist', 'interior'];
       let n = 0;
       cover.querySelectorAll('[data-slide]').forEach(button => button.onclick = () => {
@@ -121,6 +137,13 @@
         cover.querySelector('[data-slide-number]').textContent = '0' + (n+1);
         if (!reduce.matches) scene.animate([{ opacity:.45 }, {opacity:1}], {duration:550});
       });
+    }
+    if (id === 'mist') {
+      why.querySelector('.wrap').insertAdjacentHTML('afterbegin', `<div class="studio-about">
+        <div><span>О компании</span><h2>На века дома</h2></div>
+        <p>Больше десяти лет строим частные дома в Невинномысске и Ставропольском крае.</p>
+        <a href="#map">Наши объекты ${arrow}</a>
+      </div>`);
     }
     if (id === 'line') {
       const img = feature.querySelector('.line-preview img');
@@ -172,8 +195,16 @@
     const change = (id, top) => {
       // Keep the visible section in place when the layouts above it change height.
       const sections = home ? 'main>section, #feature, footer' : 'article h2, .ah, footer';
-      const pin = !top && [...document.querySelectorAll(sections)].reverse().find(el =>
+      let pin = !top && [...document.querySelectorAll(sections)].reverse().find(el =>
         el.offsetHeight && el.getBoundingClientRect().top < innerHeight * .42);
+      // Follow the house under the reader's eye, even when the rows become a carousel.
+      const list = find('#projGrid');
+      const project = pin?.id === 'projects' && (pin.getBoundingClientRect().top < 0 || list.scrollLeft > 1) &&
+        [...pin.querySelectorAll('[data-project]')].find(el => {
+          const r = el.getBoundingClientRect();
+          return r.left >= list.getBoundingClientRect().left - 1 && r.right <= innerWidth && r.top <= innerHeight * .46 && r.bottom > innerHeight * .38;
+        });
+      if (project) pin = project;
       const y = pin && pin.getBoundingClientRect().top;
       const url = new URL(location.href);
       url.searchParams.set('design', id);
@@ -182,9 +213,18 @@
       find('#nav')?.classList.remove('open');
       find('#burger')?.setAttribute('aria-expanded', 'false');
       apply(id, true);
+      if (project) {
+        const grid = find('#projGrid');
+        pin = find('[data-project="' + project.dataset.project + '"]') || grid;
+        if (grid.scrollWidth > grid.clientWidth) grid.scrollLeft = pin.getBoundingClientRect().left - grid.getBoundingClientRect().left;
+      }
       if (top) window.scrollTo({top:0,behavior:'instant'});
       else if (pin && pin.offsetHeight) {
-        const align = () => window.scrollBy({top:pin.getBoundingClientRect().top - y,behavior:'instant'});
+        const align = () => {
+          const r = pin.getBoundingClientRect();
+          const target = project ? Math.max(y, Math.min(120, innerHeight * .38 - r.height)) : y;
+          window.scrollBy({top:r.top - target,behavior:'instant'});
+        };
         align();
         if (document.fonts.status === 'loading') {
           const at = scrollY;
